@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sayem Profile</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.dots {
+    position: absolute;
+    right: 40px;
+    top: 120px;
+    color: #bbb;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+/* Header */
+.profile-header {
+    text-align: center;
+}
+
+.profile-header h1 {
+    font-size: 36px;
+    color: #00bbff;
+}
+
+.profile-header img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 4px solid #0077ff;
+    object-fit: cover;
+}
+
+.profile-header p {
+    font-size: 16px;
+}
+
+.highlight {
+    color: #0077ff;
+    font-weight: bold;
+}
+
+.about {
+    color: #555;
+}
+
+/* Blue titles */
+.section-title {
+    margin-top: 40px;
+    font-size: 20px;
+    color: #0077ff;
+    font-weight: bold;
+}
+
+/* Courses */
+ul {
+    padding-left: 20px;
+}
+
+.underline {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.sub-list {
+    margin-left: 20px;
+}
+
+/* Education */
+.education-table {
+    margin-top: 15px;
+    border-collapse: collapse;
+    width: 60%;
+}
+
+.education-table th,
+.education-table td {
+    padding: 6px 10px;
+    text-align: left;
+}
+
+.dots-center {
+    text-align: center;
+    margin: 25px 0;
+    color: #bbb;
+    letter-spacing: 3px;
+}
+
+/* Skills */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.skill-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.stars {
+    color: goldenrod;
+}
+
+/* Links */
+.link-section {
+    margin-top: 30px;
+}
+
+.link-section a {
+    display: block;
+    color: #0077ff;
+    text-decoration: underline;
+    margin: 6px 0;
+}
+</style>
+</head>
+<link rel="icon" type="image/png" href="favicon.png">
+<body>
+
+<div class="container">
+
+<div class="profile-header">
+    <h1>Sayem</h1>
+    <img src="profile.jpg" alt="My profile picture" class="profile-pic">
+    An engineering student of 
+<a href="https://baust.edu.bd/cse/" target="_blank" class="highlight">BAUST, CSE</a>
+    <div class="about">
+        Now I am trying to become a web developer. I am an automobile enthusiasts ❤️
+    </div>
+</div>
+
+<div class="section-title">Books and what courses I have done.</div>
+
+<ul>
+    <li class="underline">Web development course</li>
+    <ul class="sub-list">
+        <li>HTML course done</li>
+        <li>CSS course done</li>
+        <li>For backend
+            <ol class="sub-list">
+                <li>PHP course done</li>
+                <li>Node.js</li>
+                <li>React</li>
+            </ol>
+        </li>
+    </ul>
+    <li>Python course</li>
+    
+</ul>
+<div class="section-title">Education</div>
+
+<table class="education-table">
+<tr><th>Year</th><th>Education</th></tr>
+<tr><td>2020</td><td>SSC</td></tr>
+<tr><td>2022</td><td>HSC</td></tr>
+<tr><td>2023</td><td>Undergraduate</td></tr>
+</table>
+
+<div class="dots-center">.........</div>
+
+<div class="section-title">Skills</div>
+
+<div class="skills-grid">
+<div>
+    <div class="skill-row">Development <span class="stars">★★★★★</span></div>
+    <div class="skill-row">Machine Learning <span class="stars">★★★</span></div>
+    <div class="skill-row">Teaching <span class="stars">★★</span></div>
+    <div class="skill-row">Freelancing <span class="stars">★</span></div>
+</div>
+
+<div>
+    <div class="skill-row">Web Development <span class="stars">★★★★★</span></div>
+    <div class="skill-row">Machine Learning <span class="stars">★★★</span></div>
+    <div class="skill-row">Teaching <span class="stars">★★</span></div>
+    <div class="skill-row">Freelancing <span class="stars">★</span></div>
+</div>
+</div>
+
+<div class="dots-center">.........</div>
+
+<div class="link-section">
+    <a href="#">My hobbies</a>
+    <a href="https://www.facebook.com/share/1N4c9wXAFd/" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/me_abu_sahaf/" target="_blank">Instagram</a>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
