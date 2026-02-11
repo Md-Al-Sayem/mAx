@@ -5,21 +5,209 @@
 <title>Sayem Profile</title>
 
 <style>
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes progressBar {
+    from {
+        width: 0;
+    }
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@keyframes hideCursor {
+    to {
+        border-right-color: transparent;
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(-50px);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes wave {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(20deg);
+    }
+    75% {
+        transform: rotate(-20deg);
+    }
+}
+
+@keyframes colorShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
 body {
     margin: 0;
     padding: 0;
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #f4f6f9;
+    background: #000000;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+#waveCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0;
+    animation: fadeIn 1s ease-in forwards;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: causticLight 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes causticLight {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(30px, -30px) rotate(120deg); }
+    66% { transform: translate(-30px, 30px) rotate(240deg); }
 }
 
 .container {
     max-width: 900px;
     margin: 40px auto;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
     padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 20px 60px rgba(102, 126, 234, 0.2);
     position: relative;
+    animation: fadeInUp 0.8s ease-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 1;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 30px;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.4) 0%, 
+        rgba(255, 255, 255, 0.1) 50%, 
+        rgba(102, 126, 234, 0.2) 100%);
+    z-index: -1;
+    opacity: 0.5;
+}
+
+.container:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 
+        0 12px 48px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 30px 80px rgba(102, 126, 234, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.4);
 }
 
 .dots {
@@ -33,46 +221,229 @@ body {
 
 /* Header */
 .profile-header {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    animation: scaleIn 0.8s ease-out 0.2s both;
+    flex-wrap: wrap;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
 }
 
 .profile-header h1 {
-    font-size: 36px;
-    color: #00bbff;
+    font-size: 42px;
+    background: linear-gradient(135deg, #667eea 0%, #00d4ff 50%, #f0f0f0 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid rgba(102, 126, 234, 0.8);
+    width: 0;
+    animation: 
+        typing 3s steps(30, end) 0.5s forwards,
+        blink 0.75s step-end infinite 0.5s,
+        hideCursor 0.1s ease-out 3.5s forwards,
+        gradientShift 5s ease infinite 3.5s;
+    filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.3));
+}
+
+.subtitle {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    margin-bottom: 15px;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out 3.8s both;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.profile-pic-wrapper {
+    position: relative;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .profile-header img {
     width: 130px;
     height: 130px;
     border-radius: 50%;
-    border: 4px solid #0077ff;
+    border: 3px solid rgba(255, 255, 255, 0.5);
     object-fit: cover;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+    box-shadow: 
+        0 10px 30px rgba(102, 126, 234, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+    filter: brightness(1.05) contrast(1.1);
+}
+
+.profile-header img:hover {
+    transform: scale(1.12) rotate(5deg) translateY(-5px);
+    box-shadow: 
+        0 20px 50px rgba(102, 126, 234, 0.6),
+        inset 0 0 30px rgba(255, 255, 255, 0.2),
+        0 0 30px rgba(0, 212, 255, 0.4);
+    filter: brightness(1.1) contrast(1.15);
 }
 
 .profile-header p {
     font-size: 16px;
+    text-align: center;
+    width: 100%;
+    animation: fadeInUp 0.6s ease-out 4s both;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .highlight {
-    color: #0077ff;
+    color: rgba(0, 212, 255, 0.95);
     font-weight: bold;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.3s ease;
+}
+
+.highlight:hover {
+    color: rgba(255, 255, 255, 1);
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+}
+
+.highlight:hover::after {
+    width: 100%;
 }
 
 .about {
-    color: #555;
+    color: rgba(255, 255, 255, 0.95);
+    animation: bounceIn 1s ease-out 4.2s both;
+    line-height: 1.8;
+    padding: 25px 30px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    background-size: 200% 200%;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-left: 4px solid rgba(102, 126, 234, 0.8);
+    box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    margin-top: 15px;
+    width: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.about::before {
+    content: '💡';
+    position: absolute;
+    left: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 30px;
+    animation: float 3s ease-in-out infinite;
+    opacity: 0.3;
+}
+
+.about:hover {
+    transform: translateX(5px) scale(1.02) translateY(-3px);
+    box-shadow: 
+        0 12px 36px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 0 30px rgba(0, 212, 255, 0.3);
+    border-left-color: rgba(0, 212, 255, 0.9);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.about .heart {
+    display: inline-block;
+    animation: wave 1s ease-in-out infinite;
+    transform-origin: 70% 70%;
+    font-size: 1.2em;
 }
 
 /* Blue titles */
 .section-title {
     margin-top: 40px;
-    font-size: 20px;
-    color: #0077ff;
+    font-size: 26px;
+    background: linear-gradient(135deg, #667eea 0%, #00d4ff 50%, #f0f0f0 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     font-weight: bold;
+    animation: slideInLeft 0.6s ease-out both, gradientShift 8s ease infinite;
+    position: relative;
+    padding: 15px 20px 15px 0;
+    filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.2));
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    animation: progressBar 0.8s ease-out;
 }
 
 /* Courses */
 ul {
     padding-left: 20px;
+    animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+ul {
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+ul li {
+    margin: 10px 0;
+    transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+ul li:hover {
+    transform: translateX(8px);
+    color: rgba(0, 212, 255, 1);
+    background: rgba(255, 255, 255, 0.08);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
 }
 
 .underline {
@@ -87,14 +458,43 @@ ul {
 /* Education */
 .education-table {
     margin-top: 15px;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     width: 60%;
+    animation: fadeInUp 0.6s ease-out 0.4s both;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
 }
 
 .education-table th,
 .education-table td {
-    padding: 6px 10px;
+    padding: 15px 20px;
     text-align: left;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.education-table tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.education-table tr:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.02);
+}
+
+.education-table th {
+    background: rgba(102, 126, 234, 0.2);
+    color: rgba(255, 255, 255, 1);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
 }
 
 .dots-center {
@@ -102,6 +502,7 @@ ul {
     margin: 25px 0;
     color: #bbb;
     letter-spacing: 3px;
+    animation: fadeIn 1s ease-in-out infinite alternate;
 }
 
 /* Skills */
@@ -109,12 +510,76 @@ ul {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
+    animation: fadeInUp 0.6s ease-out 0.5s both;
 }
 
 .skill-row {
     display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.skill-name {
+    display: flex;
     justify-content: space-between;
     margin-bottom: 10px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    font-size: 15px;
+}
+
+.skill-bar {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.skill-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #00d4ff 50%, #764ba2 100%);
+    background-size: 200% 100%;
+    border-radius: 15px;
+    animation: progressBar 1.5s ease-out, gradientFlow 3s ease infinite;
+    position: relative;
+    transition: width 0.3s ease;
+    box-shadow: 
+        0 0 15px rgba(102, 126, 234, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+@keyframes gradientFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.skill-progress::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.skill-row:hover .skill-progress {
+    filter: brightness(1.1);
 }
 
 .stars {
@@ -124,28 +589,78 @@ ul {
 /* Links */
 .link-section {
     margin-top: 30px;
+    animation: fadeInUp 0.6s ease-out 0.6s both;
 }
 
 .link-section a {
-    display: block;
-    color: #0077ff;
-    text-decoration: underline;
-    margin: 6px 0;
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.95);
+    text-decoration: none;
+    margin: 10px 15px 10px 0;
+    padding: 12px 28px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    font-weight: 500;
+}
+
+.link-section a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.6) 0%, rgba(0, 212, 255, 0.6) 100%);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+.link-section a:hover {
+    color: rgba(255, 255, 255, 1);
+    border-color: rgba(0, 212, 255, 0.8);
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 
+        0 12px 32px rgba(102, 126, 234, 0.4),
+        0 0 30px rgba(0, 212, 255, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.link-section a:hover::before {
+    left: 0;
 }
 </style>
 </head>
 <link rel="icon" type="image/png" href="favicon.png">
 <body>
+<canvas id="waveCanvas"></canvas>
 
 <div class="container">
 
 <div class="profile-header">
-    <h1>Sayem</h1>
-    <img src="profile.jpg" alt="My profile picture" class="profile-pic">
-    An engineering student of 
-<a href="https://baust.edu.bd/cse/" target="_blank" class="highlight">BAUST, CSE</a>
+    <div class="profile-pic-wrapper">
+        <img src="profile.jpg" alt="My profile picture" class="profile-pic">
+    </div>
+    <div class="profile-info">
+        <h1>Md Abu Sahaf Al Sayem</h1>
+        <div class="subtitle">Full Stack Developer | CSE Student</div>
+    </div>
+    <p>
+        An engineering student of 
+        <a href="https://baust.edu.bd/cse/" target="_blank" class="highlight">BAUST, CSE</a>
+    </p>
     <div class="about">
-        Now I am trying to become a web developer. I am an automobile enthusiasts ❤️
+        Now I am trying to become a web developer. I am an automobile enthusiasts <span class="heart">❤️</span>
     </div>
 </div>
 
@@ -182,17 +697,81 @@ ul {
 
 <div class="skills-grid">
 <div>
-    <div class="skill-row">Development <span class="stars">★★★★★</span></div>
-    <div class="skill-row">Machine Learning <span class="stars">★★★</span></div>
-    <div class="skill-row">Teaching <span class="stars">★★</span></div>
-    <div class="skill-row">Freelancing <span class="stars">★</span></div>
+    <div class="skill-row">
+        <div class="skill-name">
+            <span>Development</span>
+            <span>95%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-progress" style="width: 95%"></div>
+        </div>
+    </div>
+    <div class="skill-row">
+        <div class="skill-name">
+            <span>Machine Learning</span>
+            <span>60%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-progress" style="width: 60%"></div>
+        </div>
+    </div>
+    <div class="skill-row">
+        <div class="skill-name">
+            <span>Teaching</span>
+            <span>40%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-progress" style="width: 40%"></div>
+        </div>
+    </div>
+    <div class="skill-row">
+        <div class="skill-name">
+            <span>Freelancing</span>
+            <span>20%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-progress" style="width: 20%"></div>
+        </div>
+    </div>
 </div>
 
 <div>
-    <div class="skill-row">Web Development <span class="stars">★★★★★</span></div>
-    <div class="skill-row">Machine Learning <span class="stars">★★★</span></div>
-    <div class="skill-row">Teaching <span class="stars">★★</span></div>
-    <div class="skill-row">Freelancing <span class="stars">★</span></div>
+    <div class="skill-row">
+        <div class="skill-name">
+            <span>Web Development</span>
+            <span>95%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-progress" style="width: 95%"></div>
+        </div>
+    </div>
+    <div class="skill-row">
+        <div class="skill-name">
+            <span>Problem Solving</span>
+            <span>75%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-progress" style="width: 75%"></div>
+        </div>
+    </div>
+    <div class="skill-row">
+        <div class="skill-name">
+            <span>Database Management</span>
+            <span>65%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-progress" style="width: 65%"></div>
+        </div>
+    </div>
+    <div class="skill-row">
+        <div class="skill-name">
+            <span>UI/UX Design</span>
+            <span>55%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-progress" style="width: 55%"></div>
+        </div>
+    </div>
 </div>
 </div>
 
@@ -202,10 +781,111 @@ ul {
     <a href="#">My hobbies</a>
     <a href="https://www.facebook.com/share/1N4c9wXAFd/" target="_blank">Facebook</a>
     <a href="https://www.instagram.com/me_abu_sahaf/" target="_blank">Instagram</a>
+    <a href="https://github.com/Md-Al-Sayem/mAx.git" target="_blank">Github</a>
+    <a href="https://www.linkedin.com/in/" target="_blank">LinkedIn</a>
 </div>
 </div>
 
 </div>
+
+<script>
+const canvas = document.getElementById('waveCanvas');
+const ctx = canvas.getContext('2d');
+
+let width, height;
+let time = 0;
+const waveCount = 12;
+const waves = [];
+
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+}
+
+class Wave {
+    constructor(index) {
+        this.index = index;
+        this.offset = (index / waveCount) * Math.PI * 2;
+        this.speed = 0.3 + Math.random() * 0.2;
+        this.amplitude = 40 + Math.random() * 60;
+        this.frequency = 0.002 + Math.random() * 0.001;
+        this.yPosition = (height / waveCount) * index;
+        this.points = [];
+        this.opacity = 0.15 + (index / waveCount) * 0.45;
+    }
+
+    update(time) {
+        this.points = [];
+        const resolution = 3;
+        
+        for (let x = -50; x <= width + 50; x += resolution) {
+            const angle = x * this.frequency + time * this.speed + this.offset;
+            const y = this.yPosition + 
+                     Math.sin(angle) * this.amplitude + 
+                     Math.sin(angle * 1.5 + time * 0.5) * (this.amplitude * 0.5) +
+                     Math.cos(angle * 0.5 + time * 0.3) * (this.amplitude * 0.3);
+            this.points.push({ x, y });
+        }
+    }
+
+    draw() {
+        if (this.points.length < 2) return;
+
+        ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.lineWidth = 1.5;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+        
+        ctx.beginPath();
+        ctx.moveTo(this.points[0].x, this.points[0].y);
+        
+        for (let i = 1; i < this.points.length - 2; i++) {
+            const xc = (this.points[i].x + this.points[i + 1].x) / 2;
+            const yc = (this.points[i].y + this.points[i + 1].y) / 2;
+            ctx.quadraticCurveTo(this.points[i].x, this.points[i].y, xc, yc);
+        }
+        
+        const lastPoint = this.points[this.points.length - 1];
+        ctx.lineTo(lastPoint.x, lastPoint.y);
+        ctx.stroke();
+        
+        ctx.shadowBlur = 0;
+    }
+}
+
+function init() {
+    resize();
+    waves.length = 0;
+    
+    for (let i = 0; i < waveCount; i++) {
+        waves.push(new Wave(i));
+    }
+}
+
+function animate() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.98)';
+    ctx.fillRect(0, 0, width, height);
+    
+    time += 0.008;
+    
+    waves.forEach(wave => {
+        wave.update(time);
+        wave.draw();
+    });
+    
+    requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize', () => {
+    resize();
+    waves.forEach((wave, index) => {
+        wave.yPosition = (height / waveCount) * index;
+    });
+});
+
+init();
+animate();
+</script>
 
 </body>
 </html>
